@@ -84,6 +84,7 @@ private fun isIdChar(c: Int): Boolean {
         '}'.code, '`'.code, ','.code, '.'.code, '<'.code, '>'.code, '\\'.code,
         '|'.code, '='.code, '+'.code, '/'.code, '?'.code,
         -> false
+
         else -> !isAttrWhitespace(c)
     }
 }
