@@ -71,6 +71,8 @@ renderer an app picks.
 - **Credit djot.js.** Each ported file says so in a comment after its `package` line; `NOTICE`
   carries djot.js's license.
 - JVM target is 17: a library can't need a newer JVM than the apps that use it.
+- Compiler warnings are errors in every compilation (`warningsAsErrors`, on by default and in the
+  pre-push hook); `-PwarningsAsErrors=false` turns it off locally while iterating.
 - Commits: conventional commits (`feat:`, `fix:`, …). Never `--no-verify`.
 
 ## Verify, don't guess

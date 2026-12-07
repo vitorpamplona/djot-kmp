@@ -15,7 +15,8 @@ echo "Running test... "
 # The same checks as CI's build job (the task lists are in build.gradle.kts). The Apple tests need
 # a Mac (checkApple); CI's test-apple job runs them. JS and Wasm run here in Node.js only
 # (checkWebNode); CI also runs them in headless Chrome (checkWeb).
-./gradlew checkLinux checkWebNode && python3 tools/agent-hooks/agent_config_check.py
+# Warnings are errors; passed explicitly so ~/.gradle/gradle.properties cannot turn it off.
+./gradlew -PwarningsAsErrors=true checkLinux checkWebNode && python3 tools/agent-hooks/agent_config_check.py
 
 status=$?
 

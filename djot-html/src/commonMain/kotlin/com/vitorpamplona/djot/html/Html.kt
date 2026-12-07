@@ -155,14 +155,38 @@ private fun htmlJsonStringify(s: String): String {
     while (i < s.length) {
         val c = s[i]
         when {
-            c == '"' -> sb.append("\\\"")
-            c == '\\' -> sb.append("\\\\")
-            c == '\b' -> sb.append("\\b")
-            c == '\u000C' -> sb.append("\\f")
-            c == '\n' -> sb.append("\\n")
-            c == '\r' -> sb.append("\\r")
-            c == '\t' -> sb.append("\\t")
-            c < ' ' -> htmlAppendUnicodeEscape(sb, c)
+            c == '"' -> {
+                sb.append("\\\"")
+            }
+
+            c == '\\' -> {
+                sb.append("\\\\")
+            }
+
+            c == '\b' -> {
+                sb.append("\\b")
+            }
+
+            c == '\u000C' -> {
+                sb.append("\\f")
+            }
+
+            c == '\n' -> {
+                sb.append("\\n")
+            }
+
+            c == '\r' -> {
+                sb.append("\\r")
+            }
+
+            c == '\t' -> {
+                sb.append("\\t")
+            }
+
+            c < ' ' -> {
+                htmlAppendUnicodeEscape(sb, c)
+            }
+
             c.isHighSurrogate() -> {
                 if (i + 1 < s.length && s[i + 1].isLowSurrogate()) {
                     sb.append(c)
@@ -172,8 +196,14 @@ private fun htmlJsonStringify(s: String): String {
                     htmlAppendUnicodeEscape(sb, c)
                 }
             }
-            c.isLowSurrogate() -> htmlAppendUnicodeEscape(sb, c)
-            else -> sb.append(c)
+
+            c.isLowSurrogate() -> {
+                htmlAppendUnicodeEscape(sb, c)
+            }
+
+            else -> {
+                sb.append(c)
+            }
         }
         i++
     }
@@ -568,10 +598,22 @@ public open class HTMLRenderer(
         val result = StringBuilder()
         val oldtight = tight
         when (node) {
-            is BulletList -> tight = node.tight
-            is OrderedList -> tight = node.tight
-            is TaskList -> tight = node.tight
-            is BlockQuote, is Div -> tight = false
+            is BulletList -> {
+                tight = node.tight
+            }
+
+            is OrderedList -> {
+                tight = node.tight
+            }
+
+            is TaskList -> {
+                tight = node.tight
+            }
+
+            is BlockQuote, is Div -> {
+                tight = false
+            }
+
             else -> {}
         }
         for (child in node.childNodes) {
@@ -741,11 +783,17 @@ public open class HTMLRenderer(
                 }
             }
 
-            is SoftBreak -> leafParts("\n")
+            is SoftBreak -> {
+                leafParts("\n")
+            }
 
-            is Emph -> tagParts("em", node, 0)
+            is Emph -> {
+                tagParts("em", node, 0)
+            }
 
-            is Strong -> tagParts("strong", node, 0)
+            is Strong -> {
+                tagParts("strong", node, 0)
+            }
 
             is Doc -> {
                 // the notes section is appended by renderNested on the way out
@@ -774,9 +822,13 @@ public open class HTMLRenderer(
                 parts
             }
 
-            is Section -> tagParts("section", node, 2)
+            is Section -> {
+                tagParts("section", node, 2)
+            }
 
-            is ListItem -> tagParts("li", node, 2)
+            is ListItem -> {
+                tagParts("li", node, 2)
+            }
 
             is TaskListItem -> {
                 var open = "<li>\n"
@@ -788,13 +840,21 @@ public open class HTMLRenderer(
                 setParts(open, renderCloseTag("li") + "\n", node.children)
             }
 
-            is DefinitionListItem -> setParts("", "", node.childNodes)
+            is DefinitionListItem -> {
+                setParts("", "", node.childNodes)
+            }
 
-            is Definition -> tagParts("dd", node, 2)
+            is Definition -> {
+                tagParts("dd", node, 2)
+            }
 
-            is Term -> tagParts("dt", node, 1)
+            is Term -> {
+                tagParts("dt", node, 1)
+            }
 
-            is DefinitionList -> tagParts("dl", node, 2)
+            is DefinitionList -> {
+                tagParts("dl", node, 2)
+            }
 
             // the three list tags are the only ones carrying `tight`, which
             // governs whether their nested paragraphs get <p> tags:
@@ -853,7 +913,9 @@ public open class HTMLRenderer(
                 leafParts(result.toString())
             }
 
-            is Table -> tagParts("table", node, 2)
+            is Table -> {
+                tagParts("table", node, 2)
+            }
 
             is Caption -> {
                 // AST always has at least a dummy caption, no
@@ -865,7 +927,9 @@ public open class HTMLRenderer(
                 }
             }
 
-            is Row -> tagParts("tr", node, 2)
+            is Row -> {
+                tagParts("tr", node, 2)
+            }
 
             is Cell -> {
                 val cellAttr = LinkedHashMap<String, String>()
@@ -875,7 +939,9 @@ public open class HTMLRenderer(
                 tagParts(if (node.head) "th" else "td", node, 1, cellAttr)
             }
 
-            is ThematicBreak -> leafParts(renderTag("hr", node) + "\n")
+            is ThematicBreak -> {
+                leafParts(renderTag("hr", node) + "\n")
+            }
 
             is CodeBlock -> {
                 val result = StringBuilder()
@@ -893,7 +959,9 @@ public open class HTMLRenderer(
                 leafParts(result.toString())
             }
 
-            is RawBlock -> leafParts(if (node.format == "html") node.text else "")
+            is RawBlock -> {
+                leafParts(if (node.format == "html") node.text else "")
+            }
 
             is SmartPunctuation -> {
                 val mapped = smartPunctuationMap[node.type]
@@ -920,7 +988,9 @@ public open class HTMLRenderer(
                 )
             }
 
-            is Symb -> leafParts(escape(":${node.alias}:"))
+            is Symb -> {
+                leafParts(escape(":${node.alias}:"))
+            }
 
             is InlineMath -> {
                 val result = StringBuilder()
@@ -946,15 +1016,25 @@ public open class HTMLRenderer(
                 leafParts(result.toString())
             }
 
-            is RawInline -> leafParts(if (node.format == "html") node.text else "")
+            is RawInline -> {
+                leafParts(if (node.format == "html") node.text else "")
+            }
 
-            is HardBreak -> leafParts("<br>\n")
+            is HardBreak -> {
+                leafParts("<br>\n")
+            }
 
-            is NonBreakingSpace -> leafParts("&nbsp;")
+            is NonBreakingSpace -> {
+                leafParts("&nbsp;")
+            }
 
-            is Link -> linkParts(node, node.destination, node.reference, false)
+            is Link -> {
+                linkParts(node, node.destination, node.reference, false)
+            }
 
-            is Image -> linkParts(node, node.destination, node.reference, true)
+            is Image -> {
+                linkParts(node, node.destination, node.reference, true)
+            }
 
             is Url, is Email -> {
                 val result = StringBuilder()
@@ -971,19 +1051,33 @@ public open class HTMLRenderer(
                 leafParts(result.toString())
             }
 
-            is Span -> tagParts("span", node, 0)
+            is Span -> {
+                tagParts("span", node, 0)
+            }
 
-            is Mark -> tagParts("mark", node, 0)
+            is Mark -> {
+                tagParts("mark", node, 0)
+            }
 
-            is Insert -> tagParts("ins", node, 0)
+            is Insert -> {
+                tagParts("ins", node, 0)
+            }
 
-            is Delete -> tagParts("del", node, 0)
+            is Delete -> {
+                tagParts("del", node, 0)
+            }
 
-            is Superscript -> tagParts("sup", node, 0)
+            is Superscript -> {
+                tagParts("sup", node, 0)
+            }
 
-            is Subscript -> tagParts("sub", node, 0)
+            is Subscript -> {
+                tagParts("sub", node, 0)
+            }
 
-            else -> leafParts("")
+            else -> {
+                leafParts("")
+            }
         }
 
     /** Renders the whole document [doc], resolving links against its references. */
