@@ -7,6 +7,7 @@ import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import org.jetbrains.kotlin.gradle.dsl.KotlinMultiplatformExtension
 import org.jetbrains.kotlin.gradle.dsl.abi.ExperimentalAbiValidation
 import org.jetbrains.kotlin.gradle.tasks.Kotlin2JsCompile
+import org.jetbrains.kotlin.gradle.tasks.KotlinCompilationTask
 import org.jetbrains.kotlin.gradle.tasks.KotlinNativeCompile
 
 /**
@@ -27,6 +28,18 @@ internal fun Project.configureDjotLibrary(withHostTest: Boolean) {
     val klibPathBase = "-Xklib-relative-path-base=${rootDir.absolutePath}"
     tasks.withType(KotlinNativeCompile::class.java).configureEach { compilerOptions.freeCompilerArgs.add(klibPathBase) }
     tasks.withType(Kotlin2JsCompile::class.java).configureEach { compilerOptions.freeCompilerArgs.add(klibPathBase) }
+
+    // Warnings are errors in every compilation, main and test, on every target. On by default so
+    // local, pre-push and CI builds share compiler arguments; -PwarningsAsErrors=false turns it
+    // off while iterating.
+    val warningsAsErrors =
+        providers
+            .gradleProperty("warningsAsErrors")
+            .map { it.toBoolean() }
+            .orElse(true)
+    tasks.withType(KotlinCompilationTask::class.java).configureEach {
+        compilerOptions.allWarningsAsErrors.set(warningsAsErrors)
+    }
 
     val libs = extensions.getByType<VersionCatalogsExtension>().named("libs")
 
