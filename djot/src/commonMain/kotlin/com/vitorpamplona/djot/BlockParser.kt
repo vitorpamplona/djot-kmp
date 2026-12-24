@@ -1137,7 +1137,7 @@ internal class EventParser(
                                 this.addMatch(this.pos, this.endeol, "blankline")
                             }
                         } else {
-                            this.paraSpec.open(this.paraSpec)
+                            val _ = this.paraSpec.open(this.paraSpec)
                             tip = this.tip()
                             if (tip != null) {
                                 tip.inlineParser = InlineParser(this.subject, this.options)
